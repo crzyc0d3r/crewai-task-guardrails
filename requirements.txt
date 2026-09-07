@@ -1,0 +1,4 @@
+crewai>=1.15,<2
+jsonschema>=4
+python-dotenv>=1.0
+pytest>=8
