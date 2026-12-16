@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="702" height="624" viewBox="0 0 702 624" role="img" aria-labelledby="title description">
+  <title id="title">CrewAI task guardrails · Architecture and data flow</title>
+  <desc id="description">Agent produces output → guardrail(output). guardrail(output) → validated text replaces task_output.raw next task / crew result ((True, validated)). guardrail(output) → retries left? ((False, message)). retries left? → feedback added to context: previous attempt failed validation: message (yes). feedback added to context: previous attempt failed validation: message → Agent produces output. retries left? → Exception: failed after N retries (no).</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-check" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m14 24 7 7 14-15"/></g>
+    <g id="i-shield" class="glyph"><path d="M24 3 6 10v10q0 15 18 25 18-10 18-25V10zM15 23l6 6 12-13"/></g>
+    <g id="i-split" class="glyph"><path d="M5 24h9q9 0 11-8t11-7h7l-6-6m6 6-6 6M14 24q9 0 11 8t11 7h7l-6-6m6 6-6 6"/></g>
+    <g id="i-stop" class="glyph"><circle cx="24" cy="24" r="20"/><path d="m17 17 14 14m0-14L17 31"/></g>
+  </defs>
+  <rect x="1" y="1" width="700" height="622" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M453.57,68.29 C444.97,79.34 435.24,91.82 426.09,103.58" class="edge-bg"/><path d="M453.57,68.29 C444.97,79.34 435.24,91.82 426.09,103.58" class="edge"/><polygon class="arrow" points="429.14,105.53 419.96,111.45 423.45,101.1"/></g>
+    <g class="gray"><path d="M391.5,183.49 C391.5,203.37 391.5,229.22 391.5,252.76" class="edge-bg"/><path d="M391.5,183.49 C391.5,203.37 391.5,229.22 391.5,252.76" class="edge"/><polygon class="arrow" points="395.1,252.44 391.5,262.74 387.89,252.44"/></g>
+    <g class="gray"><path d="M278.07,179.89 C260.99,186.98 244.19,195.59 229.5,205.99 205.59,222.92 184.89,248.22 169.69,270.23" class="edge-bg"/><path d="M278.07,179.89 C260.99,186.98 244.19,195.59 229.5,205.99 205.59,222.92 184.89,248.22 169.69,270.23" class="edge"/><polygon class="arrow" points="172.71,272.2 164,278.77 166.71,268.2"/></g>
+    <g class="green"><path d="M206.18,350.8 C254.58,376.12 322.75,411.78 382.31,442.94" class="edge-bg"/><path d="M206.18,350.8 C254.58,376.12 322.75,411.78 382.31,442.94" class="edge"/><polygon class="arrow" points="383.94,439.72 391.39,447.69 380.59,446.11"/></g>
+    <g class="gray"><path d="M529.12,449.51 C545.56,388.02 564.85,290.08 550.5,205.99 542.91,161.52 522.29,114.41 505.22,80.92" class="edge-bg"/><path d="M529.12,449.51 C545.56,388.02 564.85,290.08 550.5,205.99 542.91,161.52 522.29,114.41 505.22,80.92" class="edge"/><polygon class="arrow" points="502.05,82.63 500.47,71.83 508.44,79.29"/></g>
+    <g class="red"><path d="M142.5,350.58 C142.5,380.31 142.5,424.42 142.5,458.71" class="edge-bg"/><path d="M142.5,350.58 C142.5,380.31 142.5,424.42 142.5,458.71" class="edge"/><polygon class="arrow" points="146.1,458.49 142.5,468.79 138.89,458.49"/></g>
+    <g class="green"><rect class="node" x="340" y="0" width="279" height="68" rx="14"/><circle class="well" cx="371" cy="34" r="20"/><use xlink:href="#i-check" transform="translate(357.8,20.8) scale(.55)"/><text x="500.5" y="40" class="main">Agent produces output</text></g>
+    <g class="amber"><rect class="node" x="278.5" y="114.99" width="226" height="68" rx="14"/><circle class="well" cx="309.5" cy="148.99" r="20"/><use xlink:href="#i-split" transform="translate(296.3,135.79) scale(.55)"/><text x="412.5" y="154.99" class="main">guardrail(output)</text></g>
+    <g class="violet"><rect class="node" x="256" y="266.99" width="271" height="99" rx="14"/><circle class="well" cx="287" cy="316.49" r="20"/><use xlink:href="#i-shield" transform="translate(273.8,303.29) scale(.55)"/><text x="412.5" y="299.49" class="main">validated text replaces</text><text x="412.5" y="322.49" class="main">task_output.raw</text><text x="412.5" y="345.49" class="sub">next task / crew result</text></g>
+    <g class="amber"><rect class="node" x="56" y="282.49" width="173" height="68" rx="14"/><circle class="well" cx="87" cy="316.49" r="20"/><use xlink:href="#i-split" transform="translate(73.8,303.29) scale(.55)"/><text x="163.5" y="322.49" class="main">retries left?</text></g>
+    <g class="violet"><rect class="node" x="371" y="449.99" width="279" height="122" rx="14"/><circle class="well" cx="402" cy="510.99" r="20"/><use xlink:href="#i-shield" transform="translate(388.8,497.79) scale(.55)"/><text x="531.5" y="482.49" class="main">feedback added to</text><text x="531.5" y="505.49" class="main">context:</text><text x="531.5" y="528.49" class="sub">previous attempt failed</text><text x="531.5" y="551.49" class="sub">validation: message</text></g>
+    <g class="red"><rect class="node" x="0" y="472.99" width="285" height="76" rx="14"/><circle class="well" cx="31" cy="510.99" r="20"/><use xlink:href="#i-stop" transform="translate(17.8,497.79) scale(.55)"/><text x="163.5" y="505.49" class="main">Exception: failed after N</text><text x="163.5" y="528.49" class="main">retries</text></g>
+    <g class="gray"><rect class="pill" x="395.5" y="209.99" width="148" height="30" rx="10"/><text x="469.5" y="230.59" class="badge">(True, validated)</text></g>
+    <g class="gray"><rect class="pill" x="233.5" y="209.99" width="148" height="30" rx="10"/><text x="307.5" y="230.59" class="badge">(False, message)</text></g>
+    <g class="green"><rect class="pill" x="352.53" y="392.99" width="48" height="30" rx="10"/><text x="376.53" y="413.59" class="badge">yes</text></g>
+    <g class="red"><rect class="pill" x="146.5" y="392.99" width="43" height="30" rx="10"/><text x="168" y="413.59" class="badge">no</text></g>
+  </g>
+</svg>
