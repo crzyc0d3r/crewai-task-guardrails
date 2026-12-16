@@ -1,9 +1,8 @@
-# CrewAI Task Guardrails
+# CrewAI task guardrails
 
-Small, focused examples of **task guardrails** in
-[CrewAI](https://github.com/crewAIInc/crewAI): reusable validator factories, a
-stand-alone re-implementation of the retry loop so the contract can be seen without
-an LLM, and a one-agent demo crew whose guardrail is guaranteed to trip.
+Validate [CrewAI](https://github.com/crewAIInc/crewAI) task output and retry when a check fails. Run the validator factories and retry loop without a model, then try the same contract with a one-agent crew.
+
+[Run the project](#run) · [Code map](#code-map)
 
 Docs: [Task guardrails](https://docs.crewai.com/en/concepts/tasks#task-guardrails)
 in the CrewAI documentation.
@@ -90,14 +89,7 @@ sets `guardrail_max_retries`. In live mode CrewAI drives the loop; in demo mode
 `retry.run_with_guardrail` drives the same loop with a fake agent that shortens its
 answer whenever it receives feedback.
 
-```mermaid
-flowchart LR
-    A[Agent produces output] --> G{guardrail(output)}
-    G -->|"(True, validated)"| N[validated text replaces task_output.raw<br/>next task / crew result]
-    G -->|"(False, message)"| R{retries left?}
-    R -->|yes| F[feedback added to context:<br/>previous attempt failed validation: message] --> A
-    R -->|no| E[Exception: failed after N retries]
-```
+![CrewAI task guardrails · Architecture and data flow](docs/architecture.svg)
 
 ## Run
 
